@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Mehboob's Barbecue — Menu</title>
+
+  <meta
+    name="description"
+    content="Digital menu for Mehboob's Barbecue, 21 Mataka Street, Dar es Salaam. Chomad with Love."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Kaushan+Script&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style1.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Restaurant Logo -->
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Mehboob's Barbecue Logo" />
+      </div>
+
+      <!-- Restaurant Name -->
+      <div class="brand-copy">
+        <p class="brand-eyebrow">Mehboob's</p>
+        <h1 class="brand-name">Barbecue</h1>
+        <p class="brand-tagline">Chomad with Love ❤</p>
+      </div>
+
+      <!-- Home Button -->
+      <a href="index.html" class="home-button" aria-label="Go back to home page">
+        Home
+      </a>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CATEGORY NAVIGATION
+       ========================================================= -->
+
+  <nav class="category-nav" aria-label="Menu categories">
+    <div class="category-nav-scroll" id="category-nav" role="tablist"></div>
+  </nav>
+
+  <!-- =========================================================
+       MENU CONTENT
+       ========================================================= -->
+
+  <main id="menu-content" class="menu-content">
+    <!-- Category sections are rendered here by script1.js from MENU_DATA -->
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+
+  <footer class="site-footer">
+    <p class="footer-copyright">
+      © <span id="year"></span>
+      Mehboob's Barbecue.
+      All prices in Tanzanian Shillings.
+      Please allow 20 mins preparation time on all food orders.
+    </p>
+  </footer>
+
+  <script src="script1.js"></script>
+
+</body>
+</html>

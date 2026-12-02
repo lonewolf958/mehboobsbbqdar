@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehboob's Barbecue | Chomad with Love</title>
+  <meta name="description" content="Welcome to Mehboob's Barbecue, Dar es Salaam. View our table menu or order your favourite barbecue online.">
+
+  <!-- Google Fonts: Oswald for headings, Kaushan Script for accents, Poppins for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Kaushan+Script&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Restaurant Logo -->
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Mehboob's Barbecue Logo">
+      </div>
+
+      <!-- Restaurant Brand -->
+      <div class="brand-copy">
+        <p class="brand-eyebrow">Mehboob's</p>
+        <h1 class="brand-name">Barbecue</h1>
+        <p class="brand-tagline">Chomad with Love ❤</p>
+      </div>
+
+      <!-- Header Information -->
+      <div class="header-strip">
+
+        <div class="header-strip-item">
+          <span class="header-icon">📍</span>
+          <span>21 Mataka Street, Dar es Salaam</span>
+        </div>
+
+        <div class="header-strip-item">
+          <span class="header-icon">📞</span>
+          <a href="tel:+255764157157">0764157157</a>
+        </div>
+
+        <div class="header-strip-item">
+          <span class="header-icon">📞</span>
+          <a href="tel:+255767157157">0767157157</a>
+        </div>
+
+        <div class="header-strip-item">
+          <span class="header-icon">🛵</span>
+          <span>Preorders &amp; Deliveries</span>
+        </div>
+
+   
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO / WELCOME SECTION ============ -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-kicker">Mehboob's Barbecue</p>
+          <h1 id="hero-heading">Karibu!</h1>
+          <p class="hero-tagline">Chomad with Love.</p>
+          <p class="hero-copy">Charcoal-grilled chicken, beef and mutton, crispy chips and our famous C-Nia platters. Explore the menu, or order online for pickup or delivery.</p>
+          <a href="#choose" class="hero-scroll-cta">
+            <span>See your options</span>
+            <span class="hero-scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-brandmark">
+            <img src="flame.svg" alt="" class="hero-flame" aria-hidden="true">
+            <span class="hero-flame-glow" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TWO MAIN OPTIONS ============ -->
+    <section class="choose" id="choose" aria-labelledby="choose-heading">
+      <h2 id="choose-heading" class="section-heading">How would you like to continue?</h2>
+
+      <div class="choice-grid">
+
+        <!-- Card 1: Table Menu -->
+        <a href="index1.html" class="choice-card choice-card--menu">
+          <h3>Table Menu</h3>
+          <p>View our menu with dine-in and take-away prices.</p>
+          <span class="choice-button">View Table Menu</span>
+        </a>
+
+        <!-- Card 2: Order Online -->
+        <a href="index2.html" class="choice-card choice-card--order">
+          <h3>Order Online</h3>
+          <p>Browse our menu and send your preorder or delivery on WhatsApp.</p>
+          <span class="choice-button">Order Online</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ============ FEATURED FOOD SECTION ============ -->
+    <section class="featured" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="section-heading">Hot Off the Grill</h2>
+
+      <div class="featured-track">
+        <figure class="food-card">
+          <div class="food-image-frame">
+            <img src="cnia.jpeg" alt="C-Nia mixed grill platter" loading="lazy" onerror="this.closest('.food-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>cnia.jpeg</span></div>
+          </div>
+          <figcaption>C-Nia Platter</figcaption>
+        </figure>
+
+        <figure class="food-card">
+          <div class="food-image-frame">
+            <img src="mishkaki.jpeg" alt="Beef mishkaki" loading="lazy" onerror="this.closest('.food-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>mishkaki.jpeg</span></div>
+          </div>
+          <figcaption>Beef Mishkaki</figcaption>
+        </figure>
+
+        <figure class="food-card">
+          <div class="food-image-frame">
+            <img src="sekela.jpeg" alt="Chicken sekela" loading="lazy" onerror="this.closest('.food-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>sekela.jpeg</span></div>
+          </div>
+          <figcaption>Chicken Sekela</figcaption>
+        </figure>
+
+        <figure class="food-card">
+          <div class="food-image-frame">
+            <img src="poussin.jpeg" alt="Poussin chicken" loading="lazy" onerror="this.closest('.food-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>poussin.jpeg</span></div>
+          </div>
+          <figcaption>Poussin Chicken</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section class="about" aria-labelledby="about-heading">
+      <div class="about-image-frame">
+        <!-- Restaurant photo: save it as about.jpeg next to this file -->
+        <img src="about.jpeg" alt="Inside Mehboob's Barbecue" loading="lazy" onerror="this.closest('.about-image-frame').classList.add('image-fallback')">
+        <div class="fallback-label" aria-hidden="true"><span>Add about.jpeg</span><small>Photo of the restaurant</small></div>
+      </div>
+
+      <div class="about-text">
+        <h2 id="about-heading" class="section-heading section-heading--left">About Mehboob's Barbecue</h2>
+        <p>
+		Welcome to Mehboob's Barbecue — chomad with love. Our chicken, beef and mutton are marinated in spices and grilled over charcoal for that rich, smoky flavour. 
+		Every food order is freshly prepared, so please allow about 20 minutes.
+		</p>
+        <p>
+          For preorders and deliveries call or WhatsApp
+          <a href="tel:+255764157157">0764157157</a> or
+          <a href="tel:+255767157157">0767157157</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+
+  <footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <!-- Footer Brand -->
+      <div class="footer-brand">
+        <p class="footer-name">Mehboob's Barbecue</p>
+        <p class="footer-tagline">Chomad with Love</p>
+      </div>
+
+      <!-- Restaurant Details -->
+      <div class="footer-details">
+        <p class="footer-heading">Preorders &amp; Deliveries</p>
+        <p>
+          📞 <a href="tel:+255764157157">0764157157</a>
+          &nbsp;·&nbsp;
+          📞 <a href="tel:+255767157157">0767157157</a>
+        </p>
+        <p>Please allow 20 mins preparation time on all food orders.</p>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <p class="footer-copyright">
+      © <span id="year"></span> Mehboob's Barbecue. All rights reserved.
+    </p>
+
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

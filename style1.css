@@ -1,0 +1,1219 @@
+/* =========================================================================
+DESIGN TOKENS
+========================================================================= */
+
+:root {
+--maroon-950: #0E0A09;
+--maroon-900: #1A1412;
+--maroon-800: #2A201C;
+--maroon-700: #B23A0E;
+--maroon-600: #D9480F;
+
+/* Chili-red accent — a second, more vivid pop pulled from the logo's
+   red script and heart mark. Used sparingly for CTAs and highlights
+   so the palette reads as colorful without losing the charcoal/orange identity. */
+--crimson-600: #D62839;
+--crimson-700: #A81F2D;
+
+--gold-300: #FDBA74;
+--gold-500: #F97316;
+--gold-600: #EA580C;
+--gold-700: #C2410C;
+
+--cream-50: #FBF3E3;
+--cream-white: #FFFDF8;
+
+--ink: #120D0B;
+--ink-soft: #7A5A5F;
+--ink-faint: #A88A8E;
+
+--font-display: 'Fraunces', serif;
+--font-badge: 'Baloo 2', sans-serif;
+--font-body: 'Manrope', sans-serif;
+
+--radius-lg: 22px;
+--radius-md: 14px;
+--radius-pill: 999px;
+
+--shadow-soft: 0 6px 20px rgba(26, 20, 18, 0.10);
+--shadow-card: 0 2px 10px rgba(26, 20, 18, 0.06);
+--shadow-gold-glow: 0 4px 14px rgba(249, 115, 22, 0.30);
+
+--nav-height: 62px;
+}
+
+/* =========================================================================
+RESET & BASE
+========================================================================= */
+
+* {
+  box-sizing: border-box;
+  }
+
+html {
+scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+html {
+scroll-behavior: auto;
+}
+
+* {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  }
+  }
+
+body {
+margin: 0;
+background: linear-gradient(180deg, var(--maroon-900), var(--maroon-950));
+color: var(--cream-50);
+font-family: var(--font-body);
+-webkit-font-smoothing: antialiased;
+overflow-x: hidden;
+
+/* A faint diagonal hairline texture behind the whole page — a quiet
+   background detail rather than a flat, empty fill. Gold instead of
+   maroon now that the page sits on a dark burgundy field. */
+background-image:
+repeating-linear-gradient(
+135deg,
+rgba(253, 186, 116, 0.035) 0px,
+rgba(253, 186, 116, 0.035) 1px,
+transparent 1px,
+transparent 26px
+);
+}
+
+img {
+max-width: 100%;
+display: block;
+}
+
+button {
+font-family: inherit;
+}
+
+a {
+color: inherit;
+}
+
+/* =========================================================================
+HEADER
+========================================================================= */
+
+.site-header {
+background: linear-gradient(135deg, var(--cream-white), var(--cream-50) 60%, var(--gold-300));
+
+background-image:
+radial-gradient(
+circle at 15% 20%,
+rgba(249, 115, 22, 0.22),
+transparent 45%
+),
+radial-gradient(
+circle at 90% 80%,
+rgba(214, 40, 57, 0.10),
+transparent 42%
+),
+linear-gradient(135deg, var(--cream-white), var(--cream-50) 60%, var(--gold-300));
+
+color: var(--maroon-900);
+padding: 22px 20px 16px;
+
+border-bottom: 1px solid rgba(26, 20, 18, 0.10);
+}
+
+/* =========================================================================
+HEADER INNER
+========================================================================= */
+
+.header-inner {
+max-width: 900px;
+margin: 0 auto;
+
+display: flex;
+align-items: center;
+
+gap: 16px;
+}
+
+/* =========================================================================
+RESTAURANT LOGO
+========================================================================= */
+
+.brand-logo {
+flex-shrink: 0;
+
+width: 72px;
+height: 72px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.brand-logo img {
+width: 100%;
+height: 100%;
+
+object-fit: contain;
+
+display: block;
+}
+
+/* =========================================================================
+BRAND TEXT
+========================================================================= */
+
+.brand-copy {
+min-width: 0;
+}
+
+.brand-eyebrow {
+margin: 0;
+
+font-family: var(--font-badge);
+font-size: 13px;
+
+letter-spacing: 3px;
+text-transform: uppercase;
+
+color: var(--crimson-600);
+
+font-weight: 600;
+}
+
+.brand-name {
+margin: 1px 0 4px;
+
+font-family: var(--font-display);
+font-weight: 600;
+
+font-size: clamp(26px, 7vw, 38px);
+
+line-height: 1.05;
+
+color: var(--maroon-900);
+}
+
+.brand-tagline {
+margin: 0;
+
+font-size: 13.5px;
+
+color: var(--maroon-700);
+
+font-weight: 500;
+
+letter-spacing: 0.3px;
+}
+
+/* =========================================================================
+HEADER INFORMATION STRIP
+========================================================================= */
+
+.header-strip {
+max-width: 900px;
+margin: 16px auto 0;
+
+display: flex;
+
+flex-wrap: wrap;
+
+gap: 8px 18px;
+
+padding-top: 14px;
+
+border-top:
+1px solid rgba(26, 20, 18, 0.16);
+}
+
+.header-strip-item {
+font-size: 12.5px;
+
+color: var(--maroon-800);
+
+opacity: 0.85;
+
+white-space: nowrap;
+}
+
+/* =========================================================================
+CATEGORY NAVIGATION
+Horizontal scrolling + sticky navigation
+========================================================================= */
+
+.category-nav {
+position: sticky;
+
+top: 0;
+
+z-index: 50;
+
+background: linear-gradient(180deg, var(--maroon-900), var(--maroon-800));
+
+border-bottom:
+1px solid rgba(249, 115, 22, 0.18);
+
+box-shadow: var(--shadow-soft);
+}
+
+.category-nav-scroll {
+display: flex;
+
+gap: 10px;
+
+overflow-x: auto;
+
+scroll-behavior: smooth;
+
+-webkit-overflow-scrolling: touch;
+
+padding: 12px 16px;
+
+scrollbar-width: none;
+}
+
+.category-nav-scroll::-webkit-scrollbar {
+display: none;
+}
+
+/* =========================================================================
+CATEGORY NAVIGATION PILLS
+========================================================================= */
+
+.nav-pill {
+flex-shrink: 0;
+
+scroll-snap-align: start;
+
+border:
+1.5px solid rgba(253, 186, 116, 0.55);
+
+background: transparent;
+
+color: var(--cream-50);
+
+font-family: var(--font-badge);
+
+font-weight: 600;
+
+font-size: 14.5px;
+
+padding: 10px 18px;
+
+border-radius: var(--radius-pill);
+
+cursor: pointer;
+
+white-space: nowrap;
+
+min-height: 42px;
+
+transition:
+background-color 0.2s ease,
+color 0.2s ease,
+border-color 0.2s ease,
+transform 0.15s ease;
+}
+
+.nav-pill:hover {
+background: rgba(249, 115, 22, 0.20);
+border-color: var(--gold-300);
+}
+
+.nav-pill:active {
+transform: scale(0.97);
+}
+
+.nav-pill.active {
+background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+
+border-color: var(--gold-600);
+
+color: var(--maroon-900);
+
+box-shadow: var(--shadow-gold-glow);
+}
+
+.nav-pill:focus-visible {
+outline: 3px solid var(--gold-500);
+
+outline-offset: 2px;
+}
+
+/* =========================================================================
+MENU CONTENT
+========================================================================= */
+
+.menu-content {
+max-width: 900px;
+
+margin: 0 auto;
+
+padding: 10px 18px 40px;
+}
+
+.category-section {
+position: relative;
+
+background: var(--maroon-800);
+
+border: 1.5px solid rgba(26, 20, 18, 0.10);
+border-radius: var(--radius-lg);
+
+padding: 36px 18px 24px;
+
+margin-top: 44px;
+
+box-shadow: var(--shadow-soft);
+
+scroll-margin-top:
+calc(var(--nav-height) + 14px);
+}
+
+.category-section:first-child {
+margin-top: 26px;
+}
+
+/* =========================================================================
+CATEGORY HEADING
+========================================================================= */
+
+.category-heading {
+position: absolute;
+top: -19px;
+left: 18px;
+
+display: inline-flex;
+
+align-items: center;
+
+font-family: var(--font-badge);
+
+font-weight: 700;
+
+font-size: 18px;
+
+letter-spacing: 0.4px;
+
+text-transform: uppercase;
+
+color: var(--maroon-900);
+
+background: linear-gradient(135deg, var(--gold-300), var(--gold-600));
+
+padding: 9px 22px;
+
+border-radius: var(--radius-pill);
+
+margin: 0;
+
+box-shadow: var(--shadow-gold-glow);
+}
+
+.category-heading::before {
+content: "";
+
+position: absolute;
+
+inset: 3px;
+
+border:
+1.5px dashed rgba(26, 20, 18, 0.25);
+
+border-radius: var(--radius-pill);
+
+pointer-events: none;
+}
+
+/* =========================================================================
+CATEGORY NOTE
+========================================================================= */
+
+.category-note {
+margin: 0 2px 4px;
+
+font-size: 13px;
+
+color: var(--gold-300);
+
+font-style: italic;
+}
+
+/* =========================================================
+   HOME BUTTON
+   ========================================================= */
+
+.home-button {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 10px 18px;
+
+  background: linear-gradient(135deg, #FDBA74, #F97316);
+  color: #1A1412;
+
+  border: 2px solid #EA580C;
+  border-radius: 999px;
+
+  text-decoration: none;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.home-button:hover {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(214, 40, 57, 0.22);
+}
+
+.home-button:active {
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  .header-inner {
+    position: relative;
+  }
+
+  .home-button {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    margin-left: auto;
+  }
+
+}
+
+/* =========================================================================
+MENU ITEMS
+========================================================================= */
+
+.item-list {
+margin-top: 16px;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 10px;
+}
+
+.menu-item {
+position: relative;
+
+display: flex;
+
+align-items: flex-start;
+
+justify-content: space-between;
+
+gap: 14px;
+
+background: var(--cream-50);
+
+border-radius: var(--radius-md);
+
+padding: 14px 16px 14px 20px;
+
+border:
+1px solid rgba(26, 20, 18, 0.07);
+}
+
+.menu-item::before {
+content: "";
+
+position: absolute;
+
+top: 8px;
+bottom: 8px;
+left: 0;
+
+width: 3px;
+border-radius: 3px;
+
+background: linear-gradient(180deg, var(--gold-500), var(--crimson-600));
+
+opacity: 0.85;
+}
+
+.menu-item-info {
+min-width: 0;
+}
+
+.menu-item-name {
+margin: 0;
+
+font-family: var(--font-body);
+
+font-weight: 700;
+
+font-size: 15.5px;
+
+color: var(--ink);
+
+line-height: 1.35;
+}
+
+.menu-item-desc {
+margin: 5px 0 0;
+
+font-size: 13px;
+
+color: var(--ink-soft);
+
+line-height: 1.5;
+}
+
+/* =========================================================================
+MENU ITEM PRICE
+========================================================================= */
+.menu-item {
+  flex-wrap: wrap;
+}
+
+.menu-item-info {
+  flex: 1 1 200px;
+}
+
+.menu-item-price,
+.menu-item-price--dual {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .menu-item-price--dual {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin-top: 8px;
+    margin-left: 0;
+  }
+}
+.menu-item-price {
+flex-shrink: 0;
+
+font-family: var(--font-display);
+
+font-weight: 600;
+
+font-size: 15.5px;
+
+color: var(--maroon-700);
+
+white-space: nowrap;
+
+padding: 4px 10px;
+
+background: linear-gradient(135deg, var(--cream-white), rgba(249, 115, 22, 0.16));
+border: 1px solid rgba(249, 115, 22, 0.35);
+border-radius: var(--radius-md);
+}
+
+.menu-item-price--dual {
+display: flex;
+
+gap: 10px;
+
+background: none;
+padding: 0;
+}
+
+.price-option {
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+gap: 2px;
+
+background: linear-gradient(135deg, var(--cream-white), rgba(249, 115, 22, 0.16));
+border: 1px solid rgba(249, 115, 22, 0.35);
+border-radius: var(--radius-md);
+padding: 5px 10px;
+}
+
+.price-option-label {
+font-family: var(--font-badge);
+
+font-weight: 600;
+
+font-size: 10.5px;
+
+text-transform: uppercase;
+
+letter-spacing: 0.5px;
+
+color: var(--ink-faint);
+}
+
+.price-option-value {
+font-family: var(--font-display);
+
+font-weight: 600;
+
+font-size: 15px;
+
+color: var(--maroon-700);
+
+white-space: nowrap;
+}
+
+/* =========================================================================
+FOOTER
+========================================================================= */
+
+.site-footer {
+background: linear-gradient(180deg, var(--maroon-900), var(--maroon-950));
+
+color: var(--cream-50);
+
+padding: 34px 20px 22px;
+
+border-top: 1px solid rgba(249, 115, 22, 0.15);
+}
+
+.footer-inner {
+max-width: 900px;
+
+margin: 0 auto;
+
+display: grid;
+
+grid-template-columns: 1fr;
+
+gap: 22px;
+}
+
+.footer-name {
+margin: 0 0 4px;
+
+font-family: var(--font-display);
+
+font-weight: 600;
+
+font-size: 20px;
+
+color: var(--cream-white);
+}
+
+.footer-tagline {
+margin: 0;
+
+font-size: 13px;
+
+color: var(--gold-300);
+}
+
+.footer-heading {
+margin: 0 0 6px;
+
+font-family: var(--font-badge);
+
+font-weight: 700;
+
+font-size: 12px;
+
+letter-spacing: 1.2px;
+
+text-transform: uppercase;
+
+color: var(--gold-500);
+}
+
+.footer-details p,
+.footer-catering p {
+margin: 0 0 4px;
+
+font-size: 13.5px;
+
+color: var(--cream-50);
+
+opacity: 0.9;
+
+line-height: 1.55;
+}
+
+.footer-copyright {
+max-width: 900px;
+
+margin: 26px auto 0;
+
+padding-top: 16px;
+
+border-top:
+1px solid rgba(249, 115, 22, 0.18);
+
+font-size: 11.5px;
+
+color: var(--ink-faint);
+
+text-align: center;
+}
+
+/* =========================================================================
+NARROW PHONES
+========================================================================= */
+
+@media (max-width: 380px) {
+
+.menu-item {
+padding: 12px 14px 12px 18px;
+gap: 10px;
+}
+
+.menu-item-name {
+font-size: 14.5px;
+}
+
+.menu-item-price--dual {
+gap: 10px;
+}
+
+.price-option-value {
+font-size: 13.5px;
+}
+
+.brand-name {
+font-size: 24px;
+}
+
+.brand-logo {
+width: 60px;
+height: 60px;
+}
+
+.brand-eyebrow {
+font-size: 11px;
+}
+
+.brand-tagline {
+font-size: 12px;
+}
+}
+
+/* =========================================================================
+TABLET / DESKTOP
+========================================================================= */
+
+@media (min-width: 700px) {
+
+.header-inner {
+gap: 20px;
+}
+
+.brand-logo {
+width: 90px;
+height: 90px;
+}
+
+.category-nav-scroll {
+justify-content: center;
+flex-wrap: nowrap;
+}
+
+.item-list {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px 16px;
+}
+
+.specials .item-list,
+#specials .item-list {
+grid-template-columns: 1fr;
+}
+
+.footer-inner {
+grid-template-columns:
+1.3fr 1fr 1fr;
+}
+
+.footer-details {
+padding-left: 22px;
+border-left: 1px solid rgba(249, 115, 22, 0.20);
+}
+
+.footer-catering {
+padding-left: 22px;
+border-left: 1px solid rgba(249, 115, 22, 0.20);
+}
+}
+
+/* =========================================================================
+LARGE DESKTOP
+========================================================================= */
+
+@media (min-width: 1000px) {
+
+.menu-content {
+padding-left: 0;
+padding-right: 0;
+}
+}
+
+/* =========================================================================
+PLATTERS
+Keep platters in one column at every screen size
+========================================================================= */
+
+#specials .item-list {
+grid-template-columns: 1fr !important;
+}
+
+/* =========================================================================
+   MEHBOOB'S BARBECUE THEME
+   Matches the printed menu: charred black background, flame orange and
+   ember red, burnt-parchment cards and brush-script accents.
+   This block overrides the rules above.
+   ========================================================================= */
+
+:root {
+  --char-950: #080605;
+  --char-900: #0F0C0A;
+  --char-800: #17120F;
+  --char-700: #221A16;
+  --char-600: #30251F;
+
+  --flame-300: #FFB347;
+  --flame-400: #FF8A2A;
+  --flame-500: #FF6A13;
+  --ember-500: #E0301E;
+  --ember-600: #B8231A;
+
+  --parchment: #F4E4C1;
+  --parchment-deep: #E3C48E;
+  --parchment-ink: #1C130E;
+  --parchment-soft: #6B4E3A;
+
+  --font-head: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-script: 'Kaushan Script', cursive;
+  --font-text: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
+
+  --flame-gradient: linear-gradient(135deg, var(--flame-300) 0%, var(--flame-500) 45%, var(--ember-500) 100%);
+  --ember-glow: 0 0 0 1px rgba(255, 106, 19, 0.35), 0 10px 30px -10px rgba(255, 106, 19, 0.45);
+}
+
+body {
+  font-family: var(--font-text);
+  color: #F3E9DC;
+  background-color: var(--char-900);
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(255, 106, 19, 0.10), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(224, 48, 30, 0.10), transparent 50%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, var(--char-800), var(--char-950));
+  background-attachment: fixed;
+}
+
+/* ---------- Header: dark, with a flame line underneath ---------- */
+
+.site-header {
+  background: linear-gradient(180deg, var(--char-950), var(--char-800));
+  background-image:
+    radial-gradient(circle at 85% 0%, rgba(255, 106, 19, 0.22), transparent 55%),
+    linear-gradient(180deg, var(--char-950), var(--char-800));
+  color: #F3E9DC;
+  border-bottom: 0;
+  box-shadow: 0 3px 0 0 var(--flame-500), 0 6px 18px rgba(255, 106, 19, 0.25);
+}
+
+.brand-eyebrow {
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: 0.5px;
+  font-size: 17px;
+  font-weight: 400;
+  color: #FFFFFF;
+}
+
+.brand-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  background: var(--flame-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(255, 106, 19, 0.35));
+}
+
+.brand-tagline {
+  font-family: var(--font-script);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--ember-500);
+}
+
+.home-button {
+  background: var(--flame-gradient);
+  color: #FFFFFF;
+  border: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: var(--ember-glow);
+}
+
+.home-button:hover {
+  background: var(--flame-gradient);
+  filter: brightness(1.1);
+  box-shadow: 0 0 0 1px rgba(255, 106, 19, 0.5), 0 12px 28px -8px rgba(255, 106, 19, 0.6);
+}
+
+/* ---------- Category navigation ---------- */
+
+.category-nav {
+  background: rgba(15, 12, 10, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 106, 19, 0.25);
+}
+
+.nav-pill {
+  font-family: var(--font-head);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+  color: #E9DCCB;
+  background: var(--char-700);
+  border: 1px solid rgba(255, 138, 42, 0.35);
+}
+
+.nav-pill:hover {
+  background: var(--char-600);
+  border-color: var(--flame-400);
+}
+
+.nav-pill.active {
+  background: var(--flame-gradient);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: var(--ember-glow);
+}
+
+.nav-pill:focus-visible { outline-color: var(--flame-400); }
+
+/* ---------- Category sections: charred panels ---------- */
+
+.category-section {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255, 106, 19, 0.08), transparent 50%),
+    linear-gradient(180deg, var(--char-700), var(--char-800));
+  border: 1px solid rgba(255, 138, 42, 0.22);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+}
+
+.category-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  background: var(--flame-gradient);
+  border-radius: 6px;
+  padding: 8px 22px;
+  box-shadow: var(--ember-glow);
+  transform: skewX(-6deg);
+}
+
+.category-heading::before {
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+}
+
+.category-note {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 15px;
+  color: var(--flame-300);
+}
+
+/* ---------- Menu items: burnt-parchment cards ---------- */
+
+.menu-item {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(227, 196, 142, 0.6), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(200, 150, 90, 0.25), transparent 55%),
+    var(--parchment);
+  border: 1px solid rgba(120, 70, 30, 0.35);
+  box-shadow:
+    inset 0 0 18px rgba(120, 60, 20, 0.22),
+    0 6px 14px -8px rgba(0, 0, 0, 0.7);
+}
+
+.menu-item::before {
+  background: linear-gradient(180deg, var(--flame-400), var(--ember-500));
+  width: 4px;
+  opacity: 1;
+}
+
+.menu-item-name {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 16.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--parchment-ink);
+}
+
+.menu-item-desc {
+  color: var(--parchment-soft);
+  font-size: 12.5px;
+}
+
+.menu-item-price,
+.price-option {
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ember-600);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(184, 35, 26, 0.25);
+  border-radius: 8px;
+}
+
+.menu-item-price--dual {
+  background: none;
+  border: 0;
+}
+
+.price-option-value {
+  font-family: var(--font-head);
+  color: var(--ember-600);
+}
+
+.price-option-label {
+  font-family: var(--font-head);
+  color: var(--parchment-soft);
+  letter-spacing: 1px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--char-950);
+  border-top: 3px solid var(--flame-500);
+  box-shadow: 0 -6px 18px rgba(255, 106, 19, 0.18);
+}
+
+.footer-copyright {
+  color: rgba(243, 233, 220, 0.6);
+  border-top-color: rgba(255, 106, 19, 0.2);
+}
+
+/* =========================================================================
+   CALMER FINISH
+   Fewer glows and gradients, flat colours, so the site feels like a real
+   restaurant page rather than a showpiece. Overrides the theme above.
+   ========================================================================= */
+
+:root {
+  --flame-gradient: linear-gradient(180deg, var(--flame-500), #F2560A);
+  --ember-glow: none;
+}
+
+body {
+  background-image: none;
+  background-color: var(--char-900);
+}
+
+.site-header {
+  background: var(--char-950);
+  box-shadow: none;
+  border-bottom: 3px solid var(--flame-500);
+}
+
+.brand-name {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--flame-500);
+  filter: none;
+}
+
+.brand-tagline { color: #E0473A; }
+
+.home-button {
+  background: var(--flame-500);
+  box-shadow: none;
+}
+
+.home-button:hover {
+  background: #E85E0E;
+  filter: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.site-footer {
+  box-shadow: none;
+}
+
+.category-nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--char-950); }
+
+.nav-pill.active {
+  background: var(--flame-500);
+  box-shadow: none;
+}
+
+.category-section {
+  background: var(--char-800);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.category-heading {
+  transform: none;
+  background: var(--flame-500);
+  box-shadow: none;
+  border-radius: 4px;
+  font-size: 18px;
+  letter-spacing: 1.5px;
+}
+
+.category-heading::before { display: none; }
+
+.category-note {
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 13px;
+  color: #D9C7B2;
+}
+
+.menu-item {
+  background: var(--parchment);
+  border: 1px solid rgba(120, 70, 30, 0.2);
+  box-shadow: none;
+}
+
+.menu-item::before { background: var(--flame-500); width: 3px; }
+
+.menu-item-price,
+.price-option {
+  background: #FFFFFF;
+  border: 1px solid rgba(120, 70, 30, 0.18);
+}
+
+.menu-item-price--dual { background: none; border: 0; }
