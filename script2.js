@@ -123,7 +123,7 @@ const MENU_DATA = [
     items: [
       { name: "Beef Biryani",    prices: [10000, 11000] },
       { name: "Mutton Biryani",  prices: [12000, 13000] },
-      { name: "Chicken Biryani", prices: [12000, 13000] }
+      { name: "Chicken Biryani", prices: [13000, 14000] }
     ]
   },
 
@@ -136,7 +136,7 @@ const MENU_DATA = [
     items: [
       { name: "Bungo / Guava Juice (Seasonal)", price: 6000 },
       { name: "Lemon Juice", price: 6000 },
-      { name: "Passion / Mango Juice", price: 5000 },
+      { name: "Passion / Mango Juice", price: 6000 },
       { name: "Tropical Juice", price: 6000 },
       { name: "Soda (Bottled)", price: 1500 },
       { name: "Soda (Can)", price: 3000 },
