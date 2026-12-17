@@ -1319,3 +1319,37 @@ h1, h2, h3 { font-weight: 600; }
 .brand-tagline {
   margin: 0;
 }
+
+/* =========================================================================
+   BRAND WORDMARK IMAGE + LARGER LOGO
+   The restaurant name is the official artwork (wordmark.png), so it always
+   matches the branding exactly. The tagline sits underneath it.
+   ========================================================================= */
+
+.brand-copy { flex: 1 1 auto; }
+
+.brand-wordmark {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 0 8px;
+  line-height: 0;
+}
+
+.brand-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.header-inner { grid-template-columns: 140px minmax(0, 1fr); }
+.brand-logo { width: 140px; height: 140px; }
+
+@media (max-width: 600px) {
+  .header-inner { grid-template-columns: 116px minmax(0, 1fr); }
+  .brand-logo { width: 116px; height: 116px; }
+}
+
+@media (max-width: 380px) {
+  .header-inner { grid-template-columns: 104px minmax(0, 1fr); }
+  .brand-logo { width: 104px; height: 104px; }
+}
