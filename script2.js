@@ -86,7 +86,8 @@ const MENU_DATA = [
       { name: "Cheesy (Chizii) Chips", price: 8000,
         desc: "Classic chips topped with melted cheese, served hot." },
       { name: "Chilli Pilli Chips", price: 5000,
-        desc: "Classic with a touch of chilli to turn up the heat." }
+        desc: "Classic with a touch of chilli to turn up the heat." },
+       { name: "Chips Mayai", price: 5000 }
     ]
   },
 
