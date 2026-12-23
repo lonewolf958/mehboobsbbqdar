@@ -516,22 +516,16 @@ color: inherit;
 .featured .section-heading { padding: 0 1.25rem; }
 
 .featured-track {
-  max-width: var(--max-width);
+  max-width: 900px;
   margin: 0 auto;
   padding: 0.5rem 1.25rem 0.75rem;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 72%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));  /* always 2 per row */
   gap: 1.1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--burgundy-mid) transparent;
 }
 
 .food-card {
   margin: 0;
-  scroll-snap-align: start;
 }
 
 .food-image-frame {
@@ -709,10 +703,6 @@ color: inherit;
 }
 
 /* ---------- 11. Tablet & desktop breakpoints ---------- */
-@media (min-width: 640px) {
-  .featured-track { grid-auto-columns: 45%; }
-}
-
 @media (min-width: 860px) {
   .hero-inner {
     grid-template-columns: 1.05fr 0.95fr;
@@ -726,8 +716,6 @@ color: inherit;
   .about-inner { grid-template-columns: 0.9fr 1.1fr; }
 
   .steps-list { grid-template-columns: repeat(3, 1fr); }
-
-  .featured-track { grid-auto-columns: 27%; }
 }
 
 @media (min-width: 900px) {
@@ -1144,7 +1132,7 @@ body {
 
 h1, h2, h3 { font-weight: 600; }
 
-/* ---------- Hero: flame ---------- */
+/* ---------- Hero ---------- */
 
 .hero {
   background: var(--char-950);
@@ -1165,12 +1153,6 @@ h1, h2, h3 { font-weight: 600; }
 }
 
 .hero-scroll-cta:hover { background: #E85E0E; filter: none; }
-
-.hero-brandmark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
 
 
@@ -1226,55 +1208,24 @@ h1, h2, h3 { font-weight: 600; }
 }
 
 
-/* ---------- Moving flame (mobile first) ---------- */
+/* ---------- Hero image: arched frame ---------- */
 
-.hero-brandmark {
-  position: relative;
-  padding: 0.5rem 0 1rem;
-}
+.hero { padding-top: 1.75rem; }
 
-.hero-flame {
-  position: relative;
-  z-index: 1;
-  width: clamp(120px, 38vw, 170px);
-  transform-origin: 50% 100%;
-  animation: flame-flicker 1.6s ease-in-out infinite;
-}
+/* Phones: the image comes first, straight under the header */
+.hero-media { order: -1; }
 
-/* Soft ember glow under the flame that pulses with it */
-.hero-flame-glow {
-  position: absolute;
-  left: 50%;
-  bottom: 0.4rem;
-  width: 70%;
-  height: 28px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 106, 19, 0.45), transparent 70%);
-  animation: flame-glow 1.6s ease-in-out infinite;
-}
-
-@keyframes flame-flicker {
-  0%   { transform: scale(1, 1)       skewX(0deg); }
-  20%  { transform: scale(0.97, 1.04) skewX(-2deg); }
-  40%  { transform: scale(1.02, 0.97) skewX(1.5deg); }
-  60%  { transform: scale(0.98, 1.05) skewX(-1deg); }
-  80%  { transform: scale(1.01, 0.98) skewX(2deg); }
-  100% { transform: scale(1, 1)       skewX(0deg); }
-}
-
-@keyframes flame-glow {
-  0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
-  50%      { opacity: 1;   transform: translateX(-50%) scale(1.12); }
-}
-
-/* Tablet and up: a little bigger */
-@media (min-width: 640px) {
-  .hero-flame { width: 190px; }
+.hero-image-frame {
+  width: 100%;
+  max-width: 420px;
+  border: 6px solid #A8512B;
+  background: var(--char-700);
+  box-shadow: none;
 }
 
 @media (min-width: 860px) {
-  .hero-flame { width: 240px; }
+  .hero { padding-top: 3.5rem; }
+  .hero-media { order: 0; }
 }
 
 /* =========================================================================

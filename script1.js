@@ -2,11 +2,8 @@
    MEHBOOB'S BARBECUE — DIGITAL MENU (table menu)
    All menu content lives in MENU_DATA below. To update prices or items,
    edit this array only — the page renders itself from this data.
-   Prices are in Tanzanian Shillings (TSh) as printed on the menu.
-
-   An item has either:
-     price:  one price
-     prices: [dineIn, takeAway]  (shown with the category's priceLabels)
+   Prices are in Tanzanian Shillings (TSh). This page shows DINE-IN prices
+   only; take-away prices are in script2.js (Order Online).
    ========================================================================= */
 
 const MENU_DATA = [
@@ -90,7 +87,8 @@ const MENU_DATA = [
         desc: "Classic chips topped with melted cheese, served hot." },
       { name: "Chilli Pilli Chips", price: 5000,
         desc: "Classic with a touch of chilli to turn up the heat." },
-       { name: "Chips Mayai", price: 5000 }
+       { name: "Chips Mayai", price: 5000,
+        desc: "Classic chips cooked into a fluffy egg omelette." }
     ]
   },
 
@@ -101,20 +99,19 @@ const MENU_DATA = [
     id: "specials",
     name: "Specials",
     note: "C-Nia — inspired by Muna.",
-    priceLabels: ["Dine In", "Take Away"],
     items: [
-      { name: "C-Nia — Perfect Size for a Couple", prices: [40000, 42000],
+      { name: "C-Nia — Perfect Size for a Couple", price: 40000,
         desc: "Mixed platter of the top items from the grill." },
-      { name: "C-Nia — Group of 4 to 5", prices: [60000, 62000],
+      { name: "C-Nia — Group of 4 to 5", price: 60000,
         desc: "Mixed platter of the top items from the grill." },
-      { name: "C-Nia — Group of 6 to 9", prices: [90000, 92000],
+      { name: "C-Nia — Group of 6 to 9", price: 90000,
         desc: "Mixed platter of the top items from the grill." },
-      { name: "C-Nia — Bonge la Sinia (Large Platter)", prices: [165000, 168000],
+      { name: "C-Nia — Bonge la Sinia (Large Platter)", price: 165000,
         desc: "Mixed platter of the top items from the grill." },
-      { name: "Selfika", prices: [15000, 16000],
+      { name: "Selfika", price: 15000,
         desc: "C-Nia platter for singles: 2 sticks beef mishkaki, 2 sticks nundu, 1 stick chicken boneless mishkaki, 1 pc kebab, 1 chips." },
-      { name: "Chugga Beef Selfika", prices: [25000, 25000],
-        desc: "Juicy Beef steak cut into strips with fries of your choice." }
+      { name: "Chugga Beef Selfika", price: 25000,
+        desc: "Juicy beef steak cut into strips, served with your choice of fries: Plain, Masala, Garlic, Poussin or Chilli Pilli. Available Monday & Thursday only." }
     ]
   },
 
@@ -125,11 +122,10 @@ const MENU_DATA = [
     id: "biryani",
     name: "Biryani",
     note: "Available every Sunday.",
-    priceLabels: ["Dine In", "Take Away"],
     items: [
-      { name: "Beef Biryani",    prices: [10000, 11000] },
-      { name: "Mutton Biryani",  prices: [12000, 13000] },
-      { name: "Chicken Biryani", prices: [13000, 14000] }
+      { name: "Beef Biryani",    price: 10000 },
+      { name: "Mutton Biryani",  price: 12000 },
+      { name: "Chicken Biryani", price: 13000 }
     ]
   },
 
@@ -237,21 +233,7 @@ function renderMenu() {
       }
       row.appendChild(info);
 
-      if (item.prices) {
-        // Two prices: Dine In / Take Away
-        const labels = cat.priceLabels || ["Dine In", "Take Away"];
-        const priceWrap = el("div", "menu-item-price menu-item-price--dual");
-        item.prices.forEach((p, i) => {
-          const opt = el("div", "price-option");
-          opt.innerHTML =
-            '<span class="price-option-label">' + labels[i] +
-            '</span><span class="price-option-value">' + formatPrice(p) + "</span>";
-          priceWrap.appendChild(opt);
-        });
-        row.appendChild(priceWrap);
-      } else {
-        row.appendChild(el("div", "menu-item-price", formatPrice(item.price)));
-      }
+      row.appendChild(el("div", "menu-item-price", formatPrice(item.price)));
 
       list.appendChild(row);
     });

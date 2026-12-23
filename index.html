@@ -88,9 +88,10 @@
         </div>
 
         <div class="hero-media">
-          <div class="hero-brandmark">
-            <img src="flame.svg" alt="" class="hero-flame" aria-hidden="true">
-            <span class="hero-flame-glow" aria-hidden="true"></span>
+          <!-- Hero image: save it as hero.jpeg next to this file and it fills the frame -->
+          <div class="hero-image-frame">
+            <img src="hero.jpeg" alt="Mehboob's Barbecue" class="hero-image" onerror="this.closest('.hero-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>hero.jpeg</span></div>
           </div>
         </div>
       </div>
@@ -105,7 +106,7 @@
         <!-- Card 1: Table Menu -->
         <a href="index1.html" class="choice-card choice-card--menu">
           <h3>Table Menu</h3>
-          <p>View our menu with dine-in and take-away prices.</p>
+          <p>View our menu with dine-in prices.</p>
           <span class="choice-button">View Table Menu</span>
         </a>
 
@@ -154,6 +155,24 @@
             <div class="fallback-label" aria-hidden="true"><span>poussin.jpeg</span></div>
           </div>
           <figcaption>Poussin Chicken</figcaption>
+        </figure>
+
+        <!-- Photo 5: save it as food5.jpeg next to this file, then change the name below -->
+        <figure class="food-card">
+          <div class="food-image-frame">
+            <img src="food5.jpeg" alt="Dish Name 5" loading="lazy" onerror="this.closest('.food-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>food5.jpeg</span></div>
+          </div>
+          <figcaption>Dish Name 5</figcaption>
+        </figure>
+
+        <!-- Photo 6: save it as food6.jpeg next to this file, then change the name below -->
+        <figure class="food-card">
+          <div class="food-image-frame">
+            <img src="food6.jpeg" alt="Dish Name 6" loading="lazy" onerror="this.closest('.food-image-frame').classList.add('image-fallback')">
+            <div class="fallback-label" aria-hidden="true"><span>food6.jpeg</span></div>
+          </div>
+          <figcaption>Dish Name 6</figcaption>
         </figure>
       </div>
     </section>

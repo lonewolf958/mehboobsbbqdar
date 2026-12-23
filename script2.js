@@ -4,6 +4,11 @@
    Online orders are take away / delivery, so any item with
    [Dine In, Take Away] prices is charged at the Take Away price.
    Prices are in Tanzanian Shillings (TSh) as printed on the menu.
+
+   Optional settings for an item:
+     choice: { label, options }  customer must pick one before adding to cart
+     days:   [1, 4]              only orderable on these days
+                                 (0 = Sunday, 1 = Monday ... 6 = Saturday)
    ========================================================================= */
 
 const MENU_DATA = [
@@ -20,7 +25,8 @@ const MENU_DATA = [
       { name: "Chicken Seekh Kebab (4 pcs)", price: 14000,
         desc: "Minced chicken blended with aromatic spices, grilled to perfection." },
       { name: "Chicken Sekela", price: 10000,
-        desc: "Classic ½ BBQ chicken marinated in herbs and spices. Flavours: Plain, Lemon, Sweet & Sour or Cocktail." },
+        desc: "Classic ½ BBQ chicken marinated in herbs and spices.",
+        choice: { label: "Choose your flavour", options: ["Plain", "Lemon", "Sweet & Sour", "Cocktail"] } },
       { name: "Chicken Gajjar 🔥", price: 10000,
         desc: "½ BBQ chicken marinated with local spices, brushed with extra spicy gajjar sauce." },
       { name: "Peri Peri Chicken", price: 10000,
@@ -87,7 +93,8 @@ const MENU_DATA = [
         desc: "Classic chips topped with melted cheese, served hot." },
       { name: "Chilli Pilli Chips", price: 5000,
         desc: "Classic with a touch of chilli to turn up the heat." },
-       { name: "Chips Mayai", price: 5000 }
+       { name: "Chips Mayai", price: 5000,
+        desc: "Classic chips cooked into a fluffy egg omelette." }
     ]
   },
 
@@ -111,7 +118,9 @@ const MENU_DATA = [
       { name: "Selfika", prices: [15000, 16000],
         desc: "C-Nia platter for singles: 2 sticks beef mishkaki, 2 sticks nundu, 1 stick chicken boneless mishkaki, 1 pc kebab, 1 chips." },
       { name: "Chugga Beef Selfika", prices: [25000, 25000],
-        desc: "Juicy Beef steak cut into strips with fries of your choice." }
+        desc: "Juicy beef steak cut into strips, served with the fries of your choice.",
+        days: [1, 4],
+        choice: { label: "Choose your fries", options: ["Plain Chips", "Masala Chips", "Garlic Chips", "Poussin Chips", "Chilli Pilli Chips"] } }
     ]
   },
 
@@ -209,6 +218,42 @@ function onlinePrice(item) {
   return item.prices ? item.prices[1] : item.price;
 }
 
+/* ---------- Items sold only on certain days ---------- */
+
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/* Today's day in Dar es Salaam (UTC+3), whatever the phone's time zone. */
+function todayInDar() {
+  return new Date(Date.now() + 3 * 60 * 60 * 1000).getUTCDay();
+}
+
+function isAvailableToday(item) {
+  return !item.days || item.days.includes(todayInDar());
+}
+
+function daysText(item) {
+  return "Available " + item.days.map((d) => DAY_NAMES[d]).join(" & ") + " only";
+}
+
+/* Why a cart item can't be ordered right now ("" = it can). Catches items
+   saved in the cart on an earlier day, or saved without a choice. */
+function cartItemProblem(cartItem) {
+  for (const cat of MENU_DATA) {
+    for (const item of cat.items) {
+      const base = buildCartKey(cat.id, item.name);
+      if (cartItem.key !== base && !cartItem.key.startsWith(base + "::")) continue;
+      if (!isAvailableToday(item)) {
+        return daysText(item) + ". Please remove it to continue.";
+      }
+      if (item.choice && cartItem.key === base) {
+        return "Please remove this and add it again with your choice.";
+      }
+      return "";
+    }
+  }
+  return "";
+}
+
 /* =========================================================================
    RENDER CATEGORY NAVIGATION
    ========================================================================= */
@@ -282,6 +327,8 @@ function renderMenu() {
       actions.appendChild(buildAddToCartButton(cat, item, price));
 
       row.appendChild(top);
+      if (item.days) row.appendChild(el("p", "menu-item-days", daysText(item)));
+      if (item.choice) row.appendChild(buildChoice(cat, item));
       row.appendChild(actions);
       list.appendChild(row);
     });
@@ -299,6 +346,34 @@ function buildCartKey(catId, itemName) {
   return catId + "::" + itemName;
 }
 
+/* Flavour / fries picker shown above the Add to Cart button */
+function buildChoice(cat, item) {
+  const box = el("fieldset", "item-choice");
+  box.disabled = !isAvailableToday(item);
+  box.appendChild(el("legend", "item-choice-label", item.choice.label));
+
+  const options = el("div", "item-choice-options");
+  item.choice.options.forEach((option) => {
+    const label = el("label", "item-choice-option");
+    const input = el("input");
+    input.type = "radio";
+    input.name = buildCartKey(cat.id, item.name);
+    input.value = option;
+    const text = el("span");
+    text.textContent = option;
+    label.appendChild(input);
+    label.appendChild(text);
+    options.appendChild(label);
+  });
+  box.appendChild(options);
+
+  const error = el("p", "item-choice-error");
+  error.setAttribute("role", "alert");
+  box.appendChild(error);
+  box.addEventListener("change", () => { error.textContent = ""; });
+  return box;
+}
+
 function buildAddToCartButton(cat, item, price) {
   const btn = el("button", "add-cart-btn");
   btn.type = "button";
@@ -307,6 +382,12 @@ function buildAddToCartButton(cat, item, price) {
   btn.dataset.price = price;
   btn.textContent = "+ Add to Cart";
   btn.setAttribute("aria-label", "Add " + item.name + " to cart");
+  if (item.days) btn.dataset.days = item.days.join(",");
+  if (!isAvailableToday(item)) {
+    btn.disabled = true;
+    btn.textContent = "Not available today";
+    btn.setAttribute("aria-label", item.name + " is not available today");
+  }
   return btn;
 }
 
@@ -451,7 +532,7 @@ function createExtraFields() {
   const notesInput = document.createElement("textarea");
   notesInput.id = "customer-notes";
   notesInput.className = "cart-input cart-textarea";
-  notesInput.placeholder = "e.g. Sekela flavour (Plain, Lemon, Sweet & Sour, Cocktail), pickup time...";
+  notesInput.placeholder = "e.g. Less spicy, pickup time...";
   notesInput.setAttribute("aria-label", "Additional notes or special instructions");
   notesInput.rows = 3;
 
@@ -524,6 +605,7 @@ function fieldValue(id) {
 
 function isOrderFormValid() {
   if (cart.length === 0) return false;
+  if (cart.some((i) => cartItemProblem(i))) return false;
   if (orderType !== "delivery" && orderType !== "pickup") return false;
 
   if (!fieldValue("customer-name") || !fieldValue("customer-contact")) {
@@ -648,6 +730,8 @@ function renderCartItems() {
     nameEl.textContent = item.name;
     info.appendChild(nameEl);
     info.appendChild(el("p", "cart-item-unit-price", formatPrice(item.price) + " each"));
+    const problem = cartItemProblem(item);
+    if (problem) info.appendChild(el("p", "cart-item-warning", problem));
     row.appendChild(info);
 
     const controls = el("div", "cart-item-controls");
@@ -749,7 +833,10 @@ function resetOrderForm() {
    ========================================================================= */
 
 function sendOrderToWhatsApp() {
-  if (!isOrderFormValid()) return;
+  if (!isOrderFormValid()) {
+    updateCart();
+    return;
+  }
 
   const foodTotal = calculateCartTotal();
   const notes = fieldValue("customer-notes");
@@ -782,13 +869,13 @@ function sendOrderToWhatsApp() {
 
   lines.push("");
   lines.push("Food Total: " + formatPrice(foodTotal));
-  lines.push(
-    chargeLabel() + ": " +
-      (orderType === "delivery"
-        ? "To be confirmed"
-        : "From " + formatPrice(TAKEAWAY_CHARGE_FROM) + " (to be confirmed)")
-  );
-  lines.push("Total: " + formatPrice(foodTotal) + " + charges to be confirmed");
+  if (orderType === "delivery") lines.push("Delivery Charge: To be confirmed");
+  lines.push("");
+  /* The * signs make the text bold in WhatsApp */
+  lines.push("⚠️ *NOTE: EXTRA TAKE AWAY CHARGE*");
+  lines.push("*Usually TSh 1,000 or 2,000, depending on the size of the order. The final price may differ.*");
+  lines.push("");
+  lines.push("*Total: " + formatPrice(foodTotal) + "*");
   lines.push("");
   lines.push("Please confirm my order. Thank you.");
 
@@ -821,7 +908,32 @@ function setupCartUI() {
       const btn = e.target.closest(".add-cart-btn");
       if (!btn) return;
 
-      addToCart(btn.dataset.key, btn.dataset.name, Number(btn.dataset.price));
+      /* The page may have been left open since an earlier day. */
+      if (btn.dataset.days && !btn.dataset.days.split(",").map(Number).includes(todayInDar())) {
+        btn.disabled = true;
+        btn.textContent = "Not available today";
+        return;
+      }
+
+      let key = btn.dataset.key;
+      let name = btn.dataset.name;
+
+      const choiceBox = btn.closest(".menu-item").querySelector(".item-choice");
+      if (choiceBox) {
+        const picked = choiceBox.querySelector("input:checked");
+        if (!picked) {
+          choiceBox.querySelector(".item-choice-error").textContent =
+            "Please make a choice first, then add to cart.";
+          return;
+        }
+        key += "::" + picked.value;
+        name += " (" + picked.value + ")";
+        picked.checked = false;
+      }
+
+      addToCart(key, name, Number(btn.dataset.price));
+
+      if (btn.classList.contains("added")) return;
 
       const originalText = btn.textContent;
       btn.classList.add("added");
