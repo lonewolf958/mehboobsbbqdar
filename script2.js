@@ -109,7 +109,9 @@ const MENU_DATA = [
       { name: "C-Nia — Bonge la Sinia (Large Platter)", prices: [165000, 168000],
         desc: "Mixed platter of the top items from the grill." },
       { name: "Selfika", prices: [15000, 16000],
-        desc: "C-Nia platter for singles: 2 sticks beef mishkaki, 2 sticks nundu, 1 stick chicken boneless mishkaki, 1 pc kebab, 1 chips." }
+        desc: "C-Nia platter for singles: 2 sticks beef mishkaki, 2 sticks nundu, 1 stick chicken boneless mishkaki, 1 pc kebab, 1 chips." },
+      { name: "Chugga Beef Selfika", prices: [25000, 25000],
+        desc: "Juicy Beef steak cut into strips with fries of your choice." }
     ]
   },
 
