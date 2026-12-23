@@ -875,7 +875,10 @@ function sendOrderToWhatsApp() {
   lines.push("⚠️ *NOTE: EXTRA TAKE AWAY CHARGE*");
   lines.push("*Usually TSh 1,000 or 2,000, depending on the size of the order. The final price may differ.*");
   lines.push("");
-  lines.push("*Total: " + formatPrice(foodTotal) + "*");
+  lines.push(
+    "*Total: " + formatPrice(foodTotal) +
+      (orderType === "delivery" ? " + take away and delivery charge to be confirmed" : "") + "*"
+  );
   lines.push("");
   lines.push("Please confirm my order. Thank you.");
 
